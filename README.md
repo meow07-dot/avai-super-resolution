@@ -1,2 +1,53 @@
-# avai-super-resolution
-COMSM0160 super-resolution coursework
+
+# Super-resolution with Deep Image Prior, SIREN and SwinIR
+
+COMSM0160 Advanced Visual AI coursework. x8 and x16 bicubic SR on DIV2K,
+with additive Gaussian noise, comparing two single-image priors with a learned one.
+
+## Results (12 test images, 512x512 crops, mean PSNR in dB)
+
+| Method           | x8 clean | x8 sigma=5 | x8 sigma=15 | x8 sigma=30 | x16 clean |
+|------------------|----------|------------|-------------|-------------|-----------|
+| Bicubic          | 23.82    | 23.51      | 21.75       | 18.87       | 21.69     |
+| Deep Image Prior | 23.18    | 23.18      | **22.92**   | **21.39**   | 22.06     |
+| SIREN            | 23.52    | 23.43      | 22.71       | 20.76       | 22.29     |
+| SwinIR           | **25.45**| **23.72**  | 19.04       | 14.67       | **23.07** |
+
+Best value is in bold. Test images are DIV2K validation from 0801-0812. Settings were chosen
+on separate tuning images (0897, 0898). 700 iterations for DIP, omega_0 = 30 and 100 iterations for
+the SIREN.
+
+PSNR, SSIM and LPIPS for every image are in `results/<method>/metrics.csv`.
+
+### Extra experiments
+- `results/dip_2000`, `results/inr_1000` = the same methods without early stopping (2,000 and 1,000
+  iterations). These were higher on clean inputs but about 5 dB lower at sigma = 30. 
+- `results/inr_naive` = Ablation, the SIREN fitted directly to the LR pixel.
+- `results/full_validation_x8.csv` = Bicubic and SwinIR on all the 100 validation images
+  (23.72 and 25.75 dB)  to check that the crops were representative.
+
+## How to run
+Open the notebooks in Google Colab with a T4 GPU and run in order. Every notebook
+starts with the same cell, which mounts Google Drive and clones the two external repositories.
+Results are saved after every image, so an interrupted run resumes where it stopped.
+
+## Layout
+```
+code/cw_utils.py        data, degradations, metrics, experiment runner
+code/method_inr.py      SIREN super-resolution (degradation-aware and naive)
+code/method_dip.py      Deep Image Prior super-resolution
+code/method_swinir.py   SwinIR wrapper (x8, and x16 as x2 then x8)
+code/analysis.py        tables and figures
+results/                metrics.csv per method, tuning curves
+figures/                every figure in the report
+notebooks/               all notebooks used in training 
+```
+
+## Credits
+- DIP network: course lab repository UoB-CS-AVAI/Week2-train-Deep-Neural-Network-to-denoise-image,
+  based on Ulyanov et al., "Deep Image Prior", CVPR 2018.
+- SIREN layer and initialisation: based on Sitzmann et al., "Implicit Neural
+  Representations with Periodic Activation Functions", NeurIPS 2020.
+- SwinIR code and pre-trained weights: https://github.com/JingyunLiang/SwinIR (Liang et al., ICCV
+  Workshops 2021). The weights were downloaded by the notebook and not stored here.
+- DIV2K: Agustsson and Timofte, CVPR Workshops 2017. The data are downloaded, not stored here.
