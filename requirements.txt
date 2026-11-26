@@ -1,0 +1,10 @@
+torch
+torchvision
+numpy
+pandas
+scipy
+scikit-image
+pillow
+matplotlib
+lpips
+timm
