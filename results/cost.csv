@@ -1,0 +1,6 @@
+Method,Parameters,Training data,Seconds per image,Peak GPU memory (MB)
+Bicubic,0,none,0.006832500298817904,
+Deep Image Prior,572455,none (one image),52.19432804187139,8740.560546875
+SIREN (INR),198915,none (one image),16.288288724422454,2638.01416015625
+SwinIR,12047911,800 DIV2K images (authors),0.1503439426422119,239.025390625
+SwinIR + noise fine-tuning,12047911,the above + our fine-tuning,0.28252970774968467,297.1298828125
