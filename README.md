@@ -14,10 +14,10 @@ with additive Gaussian noise, comparing two single-image priors with a learned o
 | SwinIR           | **24.80** | 23.24      | 18.86       | 14.53       | **22.10** |
 | SwinIR-FT        | 24.72     | **24.07**  | **22.96**   | **21.80**   | 22.09     |
 
-Best value is in bold. Test images are DIV2K validation from 0801-0812. Settings were chosen
-on separate tuning images (0897, 0898). 700 iterations for DIP, omega_0 = 30 and 100 iterations for
+Best value is in bold. Test images are DIV2K validation from 0801-0824 (listed in 'test_ids.txt'). Settings were chosen
+on separate tuning images (0897-0900). 700 iterations for DIP, omega_0 = 30 and 100 iterations for
 the SIREN.
-
+SwinIR uses the authors' pre-trained weights. SwinIR-FT is the same x8 model fine-tuned for 8,000 iterations on the first 400 DIV2K training images with Gaussian noise augmentation (sigma drawn from 0 to 35).
 PSNR, SSIM and LPIPS for every image are in `results/<method>/metrics.csv`.
 
 ### Extra experiments
@@ -26,6 +26,9 @@ PSNR, SSIM and LPIPS for every image are in `results/<method>/metrics.csv`.
 - `results/inr_naive` = Ablation, the SIREN fitted directly to the LR pixel.
 - `results/full_validation_x8.csv` = Bicubic and SwinIR on all the 100 validation images
   (23.72 and 25.75 dB)  to check that the crops were representative.
+  -`results/dip_channels_check.csv` = DIP with 64 against 128 channels on two tuning images.
+  -`results/cost.csv` = parameters, time and peak GPU memory per method. 
+  -`results/finetune/log.csv` = loss and validation PSNR during fine-tuning. 
 
 ## How to run
 Open the notebooks in Google Colab with a T4 GPU and run in order. Every notebook
@@ -39,9 +42,11 @@ code/method_inr.py      SIREN super-resolution (degradation-aware and naive)
 code/method_dip.py      Deep Image Prior super-resolution
 code/method_swinir.py   SwinIR wrapper (x8, and x16 as x2 then x8)
 code/analysis.py        tables and figures
-results/                metrics.csv per method, tuning curves
+results/                metrics.csv per method, tuning curves , extra experiments
 figures/                every figure in the report
-notebooks/               all notebooks used in training 
+notebooks/              all notebooks used in training , in run order
+test_ids.txt            the 24 test image ids
+requirements.txt        Python packages               
 ```
 
 ## Credits
@@ -52,3 +57,6 @@ notebooks/               all notebooks used in training
 - SwinIR code and pre-trained weights: https://github.com/JingyunLiang/SwinIR (Liang et al., ICCV
   Workshops 2021). The weights were downloaded by the notebook and not stored here.
 - DIV2K: Agustsson and Timofte, CVPR Workshops 2017. The data are downloaded, not stored here.
+
+## AI use
+An AI assistant (DSA) was used throughout this coursework to guide the skeleton in 'code/' and notebook cells and extend experimental designs. I ran every experiment myself, selected the hyper-parameters from fine tuning runs and verified every reported number against the saved result files. 
