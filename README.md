@@ -6,12 +6,13 @@ with additive Gaussian noise, comparing two single-image priors with a learned o
 
 ## Results (12 test images, 512x512 crops, mean PSNR in dB)
 
-| Method           | x8 clean | x8 sigma=5 | x8 sigma=15 | x8 sigma=30 | x16 clean |
-|------------------|----------|------------|-------------|-------------|-----------|
-| Bicubic          | 23.82    | 23.51      | 21.75       | 18.87       | 21.69     |
-| Deep Image Prior | 23.18    | 23.18      | **22.92**   | **21.39**   | 22.06     |
-| SIREN            | 23.52    | 23.43      | 22.71       | 20.76       | 22.29     |
-| SwinIR           | **25.45**| **23.72**  | 19.04       | 14.67       | **23.07** |
+| Method           | x8 clean  | x8 sigma=5 | x8 sigma=15 | x8 sigma=30 | x16 clean |
+|------------------|-----------|------------|-------------|-------------|-----------|
+| Bicubic          | 23.00     | 22.74      | 21.24       | 18.58       | 20.74     |
+| Deep Image Prior | 22.50     | 22.48      | 22.25       | 20.74       | 21.09     |
+| SIREN            | 22.73     | 22.64      | 22.00       | 20.15       | 21.29     |
+| SwinIR           | **24.80** | 23.24      | 18.86       | 14.53       | **22.10** |
+| SwinIR-FT        | 24.72     | **24.07**  | **22.96**   | **21.80**   | 22.09     |
 
 Best value is in bold. Test images are DIV2K validation from 0801-0812. Settings were chosen
 on separate tuning images (0897, 0898). 700 iterations for DIP, omega_0 = 30 and 100 iterations for
