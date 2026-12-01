@@ -4,7 +4,7 @@
 COMSM0160 Advanced Visual AI coursework. x8 and x16 bicubic SR on DIV2K,
 with additive Gaussian noise, comparing two single-image priors with a learned one.
 
-## Results (12 test images, 512x512 crops, mean PSNR in dB)
+## Results (24 test images, 512x512 crops, mean PSNR in dB)
 
 | Method           | x8 clean  | x8 sigma=5 | x8 sigma=15 | x8 sigma=30 | x16 clean |
 |------------------|-----------|------------|-------------|-------------|-----------|
