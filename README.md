@@ -19,15 +19,18 @@ on separate tuning images (0897-0900). 700 iterations for DIP, omega_0 = 30 and 
 the SIREN.
 SwinIR uses the authors' pre-trained weights. SwinIR-FT is the same x8 model fine-tuned for 8,000 iterations on the first 400 DIV2K training images with Gaussian noise augmentation (sigma drawn from 0 to 35).
 PSNR, SSIM and LPIPS for every image are in `results/<method>/metrics.csv`.
+Fine-tuned weights and output images are not stored here due to their size and the notebooks recreate them.
+
 
 ### Extra experiments
-- `results/dip_2000`, `results/inr_1000` = the same methods without early stopping. (dip_2000 holds some extra rows for later images.) 
-- `results/inr_naive` = Ablation, the SIREN fitted directly to the LR pixel.
+
 - `results/full_validation_x8.csv` = Bicubic and SwinIR on all the 100 validation images
-  (23.72 and 25.75 dB)  to check that the crops were representative.
-  -`results/dip_channels_check.csv` = DIP with 64 against 128 channels on two tuning images.
-  -`results/cost.csv` = parameters, time and peak GPU memory per method. 
-  -`results/finetune/log.csv` = loss and validation PSNR during fine-tuning. 
+  to check that crops were representative.
+- `results/dip_channels_check.csv` = DIP with 64 against 128 channels on two tuning images.
+- `results/cost.csv` = parameters, time and peak GPU memory per method.
+- `results/finetune/log.csv` = loss and validation PSNR during fine tuning.
+- `results/inr_naive` = Ablation, the SIREN fitted directly to the LR pixel.
+- ` results/dip_2000`, `results/inr_1000` = the same methods without early stopping. (dip_2000 holds some extra rows for later images.) 
 
 ## How to run
 Open the notebooks in Google Colab with a T4 GPU and run in order. Every notebook
@@ -41,9 +44,10 @@ code/method_inr.py      SIREN super-resolution (degradation-aware and naive)
 code/method_dip.py      Deep Image Prior super-resolution
 code/method_swinir.py   SwinIR wrapper (x8, and x16 as x2 then x8)
 code/analysis.py        tables and figures
+code/train_swinir.py    SwinIR fine-tuning 
 results/                metrics.csv per method, tuning curves , extra experiments
 figures/                every figure in the report
-notebooks/              all notebooks used in training , in run order
+notebooks/              all notebooks used in training , in run order (there is no 07 or 10)
 test_ids.txt            the 24 test image ids
 requirements.txt        Python packages               
 ```
