@@ -21,8 +21,7 @@ SwinIR uses the authors' pre-trained weights. SwinIR-FT is the same x8 model fin
 PSNR, SSIM and LPIPS for every image are in `results/<method>/metrics.csv`.
 
 ### Extra experiments
-- `results/dip_2000`, `results/inr_1000` = the same methods without early stopping (2,000 and 1,000
-  iterations). These were higher on clean inputs but about 5 dB lower at sigma = 30. 
+- `results/dip_2000`, `results/inr_1000` = the same methods without early stopping. (dip_2000 holds some extra rows for later images.) 
 - `results/inr_naive` = Ablation, the SIREN fitted directly to the LR pixel.
 - `results/full_validation_x8.csv` = Bicubic and SwinIR on all the 100 validation images
   (23.72 and 25.75 dB)  to check that the crops were representative.
