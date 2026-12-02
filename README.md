@@ -59,4 +59,4 @@ requirements.txt        Python packages
 - DIV2K: Agustsson and Timofte, CVPR Workshops 2017. The data are downloaded, not stored here.
 
 ## AI use
-An AI assistant (DSA) was used throughout this coursework to guide the skeleton in 'code/' and notebook cells and extend experimental designs. I ran every experiment myself, selected the hyper-parameters from fine tuning runs and verified every reported number against the saved result files. 
+An AI assistant (Gemini in google colab) was used throughout this coursework to debug and create the skeleton in 'code/' and notebook cells and extend experimental designs. I ran every experiment myself, selected the hyper-parameters from my own tuning runs and verified every reported number against the saved result files. 
